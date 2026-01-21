@@ -1,6 +1,8 @@
 {
     "private": true,
-    "workspaces": ["packages/*"],
+    "workspaces": [
+        "packages/*"
+    ],
     "name": "stacks",
     "repository": {
         "type": "git",
@@ -9,13 +11,14 @@
     "license": "MIT",
     "scripts": {
         "build": "npm run build -workspaces -if-present",
-        "prepublishOnly": "npm run build -workspaces -if-present", 
+        "prepublishOnly": "npm run build -workspaces -if-present",
         "version": "changeset version && npm install --package-lock-only",
         "release": "npm run build && changeset publish",
         "format": "npm run format -workspaces -if-present",
         "lint": "npm run lint -workspaces -if-present",
         "start": "npm run start -w packages/stacks-docs",
-        "test": "npm run test -workspaces -if-present"
+        "test": "npm run test -workspaces -if-present",
+        "format:check": "prettier --check \"**/*.{js,ts,css,scss,svelte,md,json,html}\""
     },
     "devDependencies": {
         "@11ty/eleventy": "^3.1.0",
